@@ -18,6 +18,8 @@ final readonly class ComposerJsonEditor
         'phpunit/phpunit' => '^13.0',
     ];
 
+    private const string TRIMMED_CHARACTERS = " \n\r\t\v\0";
+
     private static function isPlatformPackage(string $name): bool
     {
         return $name === 'php' || str_starts_with($name, 'ext-') || str_starts_with($name, 'lib-');
@@ -79,7 +81,7 @@ final readonly class ComposerJsonEditor
 
     private function normalizeConstraint(string $constraint): string
     {
-        $first = trim(explode('||', $constraint)[0]);
+        $first = trim(explode('||', $constraint)[0], self::TRIMMED_CHARACTERS);
 
         return ltrim($first, '^~>=< ');
     }
